@@ -16,8 +16,12 @@ Available in both `.ps1` (direct execution) and `.txt` (script repository / copy
 
 | File Name | Format | Purpose | Description |
 | :--- | :---: | :---: | :--- |
-| **`Disable_HyperV_VBS_Final.ps1`** | PowerShell | **Disable** | Releases kernel hypervisor lock for VMware, EVE-NG, GNS3, VirtualBox |
-| **`Disable_HyperV_VBS_Final.txt`** | Text | **Disable** | Plain-text copy of the disable script |
+| **`Disable_HyperV_VBS_Safe_v2.ps1`** | PowerShell | **Disable (Recommended)** | Hardened v2 with pre-flight security, password & restore point gates, conditional `SecConfig.efi`, and preserved OEM hotkeys |
+| **`Disable_HyperV_VBS_Safe_v2.txt`** | Text | **Disable (Recommended)** | Plain-text copy of the hardened v2 disable script |
+| **`Undo_HyperV_VBS_Safe_v2.ps1`** | PowerShell | **Undo / Rollback** | Cancels pending `SecConfig.efi` before reboot or restores BCD, `.reg` backups, and virtualization features |
+| **`Undo_HyperV_VBS_Safe_v2.txt`** | Text | **Undo / Rollback** | Plain-text copy of the v2 undo/rollback script |
+| **`Disable_HyperV_VBS_Final.ps1`** | PowerShell | **Disable (Legacy)** | Original disable script for VMware, EVE-NG, GNS3, VirtualBox |
+| **`Disable_HyperV_VBS_Final.txt`** | Text | **Disable (Legacy)** | Plain-text copy of the original disable script |
 | **`Enable_HyperV_VBS_Final.ps1`** | PowerShell | **Restore / Enable** | Fully restores Hyper-V, VBS, HVCI, Credential Guard, WSL2 & OEM apps |
 | **`Enable_HyperV_VBS_Final.txt`** | Text | **Restore / Enable** | Plain-text copy of the enable script |
 
@@ -60,22 +64,19 @@ In Windows 11 builds (24H2 / 26H2), Microsoft strictly enforces hardware virtual
 
 ## 🚀 Key Features
 
-### 🛡️ Pre-Flight Safety Shield (Both Scripts)
-* **AC Power Check:** Strictly verifies your laptop is plugged into the wall charger before modifying UEFI boot sequences or security policies.
-* **Automated System Restore Point:** Creates a snapshot checkpoint before making any changes.
-* **BCD Backup:** Automatically exports an instantaneous BCD backup to `C:\DGLogs\BCD_Backup_*.bcd`.
-* **Safe BitLocker Protection:** Detects BitLocker or modern Device Encryption. Rather than risking a 48-digit recovery key prompt on boot, it automatically suspends BitLocker for upcoming reboots (`Suspend-BitLocker -RebootCount 2`).
+### 🛡️ Pre-Flight Safety Shield (v2 Hardened Suite)
+* **Managed Device & OEM Security Gate:** Detects Active Directory, Entra ID (`dsregcmd`), Intune/MDM, GPO `DeviceGuard`, Credential Guard, System Guard (Secured-core PC), and OEM security suites (**HP Wolf Security / Sure Click / Sure Run / Client Security**, **Dell SafeBIOS / ControlVault**, **Lenovo ThinkShield**, **Acer ProShield**) and aborts by default unless confirmed (`Y`).
+* **Password & PIN Readiness Gate:** Warns that Windows Hello PIN and account password are separate (including `@gmail.com` / Outlook / Hotmail Microsoft accounts vs Google passwords) before modifying VBS/Credential Guard.
+* **AC Power Check:** Verifies your laptop is plugged into the wall charger before modifying boot/security policies.
+* **Verified System Restore Point + Registry Backups:** Unconditionally enables System Protection on `C:\`, temporarily bypasses the 24-hour checkpoint cooldown, verifies creation via `Get-ComputerRestorePoint`, and exports `RegBackup_*.reg` files alongside `BCD_Backup_*.bcd` in `C:\DGLogs\`.
+* **Strict BitLocker Verification:** Confirms `Suspend-BitLocker` / `manage-bde` actually suspended protection on `C:` before continuing.
+* **Single-Letter Explicit Prompts (`Y` / `N` / `U`):** No accidental blank `Enter` confirmations—every prompt requires an explicit `Y`, `N`, or `U`.
 
-### 🔻 Disable Script Features
-* **Built for Windows 11 26H2 & 24H2:** Bypasses Store-version WSL2 and DISM hangs using `/LimitAccess`.
-* **Deep Clean Hypervisor Tear-Down:**
-  * Stops Hyper-V background services.
-  * Removes Hyper-V, HypervisorPlatform, VirtualMachinePlatform, and WSL2 via DISM.
-  * Sets BCD `hypervisorlaunchtype off`.
-  * Wipes VBS and Memory Integrity (HVCI) registry keys.
-  * Clears Credential Guard LSA flags and active WDAC `.cip` policies.
-  * Injects UEFI Opt-Out via `SecConfig.efi` (prompting F3 on reboot).
-* **OEM Bloatware Suppression:** Disables background services and scheduled tasks from **ASUS**, **MSI**, **Lenovo**, **Razer**, **HP**, and **Acer** that attempt to restore VBS.
+### 🔻 Disable Script Features (`Safe v2`)
+* **Preserves OEM Hardware Utilities:** Unlike the legacy script, `Safe v2` does **not** disable consumer OEM hotkey, OSD, touchpad, or fan utilities (`MyASUS`, `ArmouryCrate`, `LenovoVantage`, `AcerCareCenter`, `MSICenter`).
+* **Conditional / Opt-In `SecConfig.efi`:** Skips `SecConfig.efi` (`DISABLE-LSA-ISO,DISABLE-VBS`) by default unless `-IncludeUefiOptOut` is passed or Credential Guard / UEFI VBS Lock is active and explicitly confirmed—preventing unnecessary Windows Hello PIN wipes.
+* **Pre-Reboot `[U]` Undo Option:** Lets you press `U` at the final prompt (or run `Undo_HyperV_VBS_Safe_v2.ps1`) to cancel `SecConfig.efi` and restore BCD/Registry **before** rebooting if you realize you don't have your password.
+* **Built for Windows 11 26H2 & 24H2:** Stops Hyper-V services, shuts down WSL2, disables virtualization features via DISM `/LimitAccess`, sets `bcdedit /set hypervisorlaunchtype off`, and sets VBS/HVCI registry values to `0`.
 
 ### 🔺 Enable Script Features
 * **Full Restoration:**
@@ -116,19 +117,20 @@ In Windows 11 builds (24H2 / 26H2), Microsoft strictly enforces hardware virtual
 
 ## 🛠️ How to Use
 
-### 🔻 Option A: Disabling Hyper-V & VBS (For Emulators / EVE-NG)
+### 🔻 Option A: Disabling Hyper-V & VBS (Recommended: `Safe v2`)
 
 1. Open **PowerShell as Administrator** (Right-click Start $\rightarrow$ *Terminal (Admin)* or *PowerShell (Admin)*).
 2. Set execution policy:
    ```powershell
    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
    ```
-3. Run the disable script:
+3. Run the hardened v2 disable script:
    ```powershell
-   .\Disable_HyperV_VBS_Final.ps1
+   .\Disable_HyperV_VBS_Safe_v2.ps1
    ```
-4. Follow the interactive prompts and confirm reboot with **Y**.
-5. **During reboot:** When the black or blue UEFI screen appears asking to disable Credential Guard, **press F3 (or Fn + F3 / Windows Key)** to confirm.
+   *(If VBS remains locked by firmware after reboot on a Secured-core PC, re-run with `.\Disable_HyperV_VBS_Safe_v2.ps1 -IncludeUefiOptOut` after verifying your real account password.)*
+4. Answer the explicit **`Y` / `N`** pre-flight prompts (press **`U`** at the end to undo before reboot if needed, or **`Y`** to restart).
+5. **If `SecConfig.efi` was enabled and prompts during reboot:** Press **F3** (or **Fn + F3 / Windows Key**) to confirm.
 
 ---
 
@@ -178,9 +180,17 @@ If you ever need to restore previous system state manually:
 3. Select the restore point (`Before Hyper-V VBS Disable Script` or `Before Hyper-V VBS Enable Script`).
 4. Complete the wizard.
 
-### Method 2: Restore BCD Boot Configuration
+### Method 2: Restore BCD & Registry from WinRE Command Prompt
+*(Tip: If Recovery Mode defaults to a UK keyboard without `\`, `cd` into `DGLogs` first and press `Tab` to autocomplete filenames.)*
 ```cmd
-bcdedit /import C:\DGLogs\BCD_Backup_<timestamp>.bcd
+C:
+cd ..
+cd ..
+cd DGLogs
+dir
+bcdedit /import BCD_Backup_<timestamp>.bcd
+reg import RegBackup_DeviceGuard_<timestamp>.reg
+reg import RegBackup_Lsa_<timestamp>.reg
 ```
 
 ---
