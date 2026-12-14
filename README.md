@@ -20,8 +20,6 @@ Available in both `.ps1` (direct execution) and `.txt` (script repository / copy
 | **`Disable_HyperV_VBS_Safe_v2.txt`** | Text | **Disable (Recommended)** | Plain-text copy of the hardened v2 disable script |
 | **`Undo_HyperV_VBS_Safe_v2.ps1`** | PowerShell | **Undo / Rollback** | Cancels pending `SecConfig.efi` before reboot or restores BCD, `.reg` backups, and virtualization features |
 | **`Undo_HyperV_VBS_Safe_v2.txt`** | Text | **Undo / Rollback** | Plain-text copy of the v2 undo/rollback script |
-| **`Disable_HyperV_VBS_Final.ps1`** | PowerShell | **Disable (Legacy)** | Original disable script for VMware, EVE-NG, GNS3, VirtualBox |
-| **`Disable_HyperV_VBS_Final.txt`** | Text | **Disable (Legacy)** | Plain-text copy of the original disable script |
 | **`Enable_HyperV_VBS_Final.ps1`** | PowerShell | **Restore / Enable** | Fully restores Hyper-V, VBS, HVCI, Credential Guard, WSL2 & OEM apps |
 | **`Enable_HyperV_VBS_Final.txt`** | Text | **Restore / Enable** | Plain-text copy of the enable script |
 
@@ -73,7 +71,7 @@ In Windows 11 builds (24H2 / 26H2), Microsoft strictly enforces hardware virtual
 * **Single-Letter Explicit Prompts (`Y` / `N` / `U`):** No accidental blank `Enter` confirmations—every prompt requires an explicit `Y`, `N`, or `U`.
 
 ### 🔻 Disable Script Features (`Safe v2`)
-* **Preserves OEM Hardware Utilities:** Unlike the legacy script, `Safe v2` does **not** disable consumer OEM hotkey, OSD, touchpad, or fan utilities (`MyASUS`, `ArmouryCrate`, `LenovoVantage`, `AcerCareCenter`, `MSICenter`).
+* **Preserves OEM Hardware Utilities:** `Safe v2` does **not** disable consumer OEM hotkey, OSD, touchpad, or fan utilities (`MyASUS`, `ArmouryCrate`, `LenovoVantage`, `AcerCareCenter`, `MSICenter`).
 * **Conditional / Opt-In `SecConfig.efi`:** Skips `SecConfig.efi` (`DISABLE-LSA-ISO,DISABLE-VBS`) by default unless `-IncludeUefiOptOut` is passed or Credential Guard / UEFI VBS Lock is active and explicitly confirmed—preventing unnecessary Windows Hello PIN wipes.
 * **Pre-Reboot `[U]` Undo Option:** Lets you press `U` at the final prompt (or run `Undo_HyperV_VBS_Safe_v2.ps1`) to cancel `SecConfig.efi` and restore BCD/Registry **before** rebooting if you realize you don't have your password.
 * **Built for Windows 11 26H2 & 24H2:** Stops Hyper-V services, shuts down WSL2, disables virtualization features via DISM `/LimitAccess`, sets `bcdedit /set hypervisorlaunchtype off`, and sets VBS/HVCI registry values to `0`.
