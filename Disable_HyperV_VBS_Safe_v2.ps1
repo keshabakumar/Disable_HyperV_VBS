@@ -359,7 +359,15 @@ try { $currentUpn = (whoami /upn 2>$null | Out-String).Trim() } catch {}
 $localUserInfo = Get-LocalUser -Name $env:USERNAME -ErrorAction SilentlyContinue
 $principalSource = if ($localUserInfo) { $localUserInfo.PrincipalSource } else { "Unknown" }
 
-Write-Log "Current User: $env:USERNAME | Source: $principalSource | UPN: $(if ($currentUpn) { $currentUpn } else { 'None' }) | Windows Hello PIN/NGC present: $hasNgcPin" -Level "INFO" -Color Gray
+$helloOnlySignIn = $false
+try {
+    $plReg = Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\PasswordLess\Device" -ErrorAction SilentlyContinue
+    if ($plReg -and $plReg.DevicePasswordLessBuildVersion -eq 2) {
+        $helloOnlySignIn = $true
+    }
+} catch {}
+
+Write-Log "Current User: $env:USERNAME | Source: $principalSource | UPN: $(if ($currentUpn) { $currentUpn } else { 'None' }) | Windows Hello PIN/NGC present: $hasNgcPin | Hello-only sign-in: $helloOnlySignIn" -Level "INFO" -Color Gray
 
 # Check if another enabled local administrator account exists as fallback
 $enabledAdmins = @()
@@ -392,6 +400,15 @@ if ($principalSource -eq "MicrosoftAccount" -or $currentUpn -match "@") {
     Write-Host "     - Have Ethernet or a mobile hotspot ready at the login screen." -ForegroundColor White
 } else {
     Write-Host "  2. If using a Local Account, confirm you know its password." -ForegroundColor White
+}
+if ($helloOnlySignIn) {
+    Write-Host ""
+    Write-Host "  3. [OFFLINE LOCKOUT WARNING] 'Only allow Windows Hello sign-in' is ON!" -ForegroundColor Red
+    Write-Host "     If your PIN is cleared, Windows will HIDE 'Sign-in options / Password'" -ForegroundColor Yellow
+    Write-Host "     and REQUIRE internet at 'Set up my PIN' to get back in!" -ForegroundColor Yellow
+    Write-Host "     To keep Password login visible offline, go to:" -ForegroundColor Cyan
+    Write-Host "     Settings > Accounts > Sign-in options > Additional settings >" -ForegroundColor Cyan
+    Write-Host "     turn OFF 'For improved security, only allow Windows Hello sign-in...'" -ForegroundColor Cyan
 }
 Write-Host "============================================================" -ForegroundColor Yellow
 
@@ -660,6 +677,11 @@ if ($IncludeUefiOptOut) {
     Write-Host "============================================================" -ForegroundColor Yellow
     Write-Host "  Detected VBS Status: $vbsStatusText" -ForegroundColor White
     Write-Host "  Credential Guard / UEFI Lock: $($credGuardActive -or $vbsLockedOrConfigured)" -ForegroundColor White
+    Write-Host "  Hello-Only Sign-In (Hides Password): $helloOnlySignIn" -ForegroundColor White
+    if ($helloOnlySignIn) {
+        Write-Host "  [WARNING] Password box is HIDDEN on lock screen (internet needed" -ForegroundColor Red
+        Write-Host "            at 'Set up my PIN' unless turned off in Settings first!)." -ForegroundColor Red
+    }
     Write-Host "  Running SecConfig.efi (DISABLE-LSA-ISO,DISABLE-VBS) clears" -ForegroundColor White
     Write-Host "  UEFI VBS locks, triggers an F3 / Windows-key prompt on boot," -ForegroundColor White
     Write-Host "  and CAN INVALIDATE your Windows Hello PIN." -ForegroundColor Red
