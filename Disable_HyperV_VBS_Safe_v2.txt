@@ -8,7 +8,7 @@
 #      Acer ProShield & Secured-core PC before modifying VBS/services
 #   4. Pre-Flight Password & Windows Hello PIN / Passwordless readiness gate
 #   5. Strict BitLocker suspension verification + Registry & WinRE backups
-#   6. Conditional/Opt-in SecConfig.efi (avoids unnecessary PIN invalidation)
+#   6. Interactive SecConfig.efi prompt (always asks [Y]/[N] before PIN impact)
 #   7. Preserves OEM hotkey/OSD/fan services (only stops Hyper-V/WSL/VBS)
 #   8. OEM-aware instructions & safe explicit reboot ([Y]/[U]/[N])
 #   9. Pure ASCII encoding for 100% Windows PowerShell 5.1 compatibility
@@ -644,29 +644,29 @@ try {
 }
 
 # ============================================================
-# Step 6: Optional / Conditional UEFI Opt-Out (SecConfig.efi)
-# Only runs if explicitly requested (-IncludeUefiOptOut) or confirmed
-# when VBS/Credential Guard is UEFI-locked. Prevents surprise PIN wipe!
+# Step 6: UEFI Opt-Out (SecConfig.efi) - Always Ask User [Y]/[N]
+# Runs automatically if -IncludeUefiOptOut is passed, otherwise always
+# prompts [Y]/[N] so the user chooses whether to run SecConfig.efi.
 # ============================================================
-Write-Log "`n=== Step 6: UEFI Opt-Out (SecConfig.efi) Check ===" -Level "INFO" -Color Cyan
+Write-Log "`n=== Step 6: UEFI Opt-Out (SecConfig.efi) ===" -Level "INFO" -Color Cyan
 $runUefiOptOut = $false
 
 if ($IncludeUefiOptOut) {
     $runUefiOptOut = $true
-} elseif ($credGuardActive -or $vbsLockedOrConfigured) {
+} else {
+    $vbsStatusText = if ($initialDg) { "$($initialDg.VirtualizationBasedSecurityStatus) (0=Off, 1=Pending, 2=Running)" } else { "Unknown" }
     Write-Host "`n============================================================" -ForegroundColor Yellow
     Write-Host "  UEFI OPT-OUT (SecConfig.efi) CONFIRMATION" -ForegroundColor Yellow
     Write-Host "============================================================" -ForegroundColor Yellow
-    Write-Host "  Credential Guard or UEFI VBS Lock is active on this PC." -ForegroundColor White
+    Write-Host "  Detected VBS Status: $vbsStatusText" -ForegroundColor White
+    Write-Host "  Credential Guard / UEFI Lock: $($credGuardActive -or $vbsLockedOrConfigured)" -ForegroundColor White
     Write-Host "  Running SecConfig.efi (DISABLE-LSA-ISO,DISABLE-VBS) clears" -ForegroundColor White
-    Write-Host "  UEFI VBS locks, triggers an F3/Windows-key prompt on boot," -ForegroundColor White
-    Write-Host "  and WILL INVALIDATE your Windows Hello PIN." -ForegroundColor Red
+    Write-Host "  UEFI VBS locks, triggers an F3 / Windows-key prompt on boot," -ForegroundColor White
+    Write-Host "  and CAN INVALIDATE your Windows Hello PIN." -ForegroundColor Red
     Write-Host "============================================================" -ForegroundColor Yellow
-    if (Confirm-OrAbort -PromptText "Run SecConfig.efi + clear LsaCfgFlags (wipes PIN)? [Y] Yes  [N] Skip (Recommended)") {
+    if (Confirm-OrAbort -PromptText "Run SecConfig.efi + clear LsaCfgFlags? [Y] Yes  [N] Skip") {
         $runUefiOptOut = $true
     }
-} else {
-    Write-Log "Skipping SecConfig.efi by default (Credential Guard / UEFI Lock not detected). Re-run with -IncludeUefiOptOut if VBS stays ON after reboot." -Level "INFO" -Color Gray
 }
 
 if ($runUefiOptOut) {
