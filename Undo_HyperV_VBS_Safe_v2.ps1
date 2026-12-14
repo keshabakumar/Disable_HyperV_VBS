@@ -66,10 +66,15 @@ if (-not ([System.Security.Principal.WindowsPrincipal][System.Security.Principal
         $scriptPath = (Resolve-Path -Path $rawPath).Path
         if ($scriptPath.EndsWith(".txt", [System.StringComparison]::OrdinalIgnoreCase)) {
             $escapedPath = $scriptPath.Replace("'", "''")
-            $elevCmd = "& { `$c = Get-Content -Raw -LiteralPath '$escapedPath'; Invoke-Expression `$c }"
-            Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", $elevCmd) -Verb RunAs
+            $elevCmd = "`$c = Get-Content -Raw -LiteralPath '$escapedPath'; Invoke-Expression `$c"
+            $enc = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($elevCmd))
+            Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit -NoProfile -ExecutionPolicy Bypass -EncodedCommand $enc" -Verb RunAs
         } else {
-            Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $scriptPath) -Verb RunAs
+            $argStr = "-NoExit -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
+            if ($LogDir -ne "C:\DGLogs") { $argStr += " -LogDir `"$LogDir`"" }
+            if ($RestoreFeatures) { $argStr += " -RestoreFeatures" }
+            if ($Force) { $argStr += " -Force" }
+            Start-Process -FilePath "powershell.exe" -ArgumentList $argStr -Verb RunAs
         }
         exit
     } else {

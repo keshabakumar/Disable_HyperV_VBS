@@ -132,18 +132,20 @@ if (-not ([System.Security.Principal.WindowsPrincipal][System.Security.Principal
     if ($scriptPath) {
         try {
             $argFlags = @()
-            if ($LogDir -ne "C:\DGLogs") { $argFlags += @("-LogDir", $LogDir) }
+            if ($LogDir -ne "C:\DGLogs") { $argFlags += "-LogDir `"$LogDir`"" }
             if ($IncludeUefiOptOut) { $argFlags += "-IncludeUefiOptOut" }
             if ($SkipBitLockerPrompt) { $argFlags += "-SkipBitLockerPrompt" }
             if ($Force) { $argFlags += "-Force" }
 
             if ($scriptPath.EndsWith(".txt", [System.StringComparison]::OrdinalIgnoreCase)) {
                 $escapedPath = $scriptPath.Replace("'", "''")
-                $elevCmd = "& { `$c = Get-Content -Raw -LiteralPath '$escapedPath'; Invoke-Expression `$c }"
-                Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", $elevCmd) -Verb RunAs
+                $elevCmd = "`$c = Get-Content -Raw -LiteralPath '$escapedPath'; Invoke-Expression `$c"
+                $enc = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($elevCmd))
+                Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit -NoProfile -ExecutionPolicy Bypass -EncodedCommand $enc" -Verb RunAs
             } else {
-                $argList = @("-NoExit", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $scriptPath) + $argFlags
-                Start-Process -FilePath "powershell.exe" -ArgumentList $argList -Verb RunAs
+                $argStr = "-NoExit -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
+                if ($argFlags.Count -gt 0) { $argStr += " " + ($argFlags -join " ") }
+                Start-Process -FilePath "powershell.exe" -ArgumentList $argStr -Verb RunAs
             }
             Write-Host "Elevated Administrator session launched in a separate window." -ForegroundColor Green
             exit

@@ -4,7 +4,7 @@
 # Re-enables: Hyper-V, WSL2, VirtualMachinePlatform, VBS, Credential Guard, HVCI
 # Restores: OEM Services & Scheduled Tasks (ASUS, MSI, Razer, Lenovo, HP, Acer)
 # Safety: AC Check, System Restore Point, BCD Backup, BitLocker Auto-Suspension
-# No external downloads required — fully self-contained
+# No external downloads required - fully self-contained
 # Run in PowerShell as Administrator (auto-elevates if needed)
 # ============================================================
 
@@ -298,8 +298,8 @@ if ($bitlockerActive) {
         Write-Log "Could not suspend BitLocker: $($_.Exception.Message)" -Level "WARN"
     }
 } else {
-    Write-Log "BitLocker / Device Encryption is OFF — safe to proceed." -Level "SUCCESS"
-    Write-Host "BitLocker / Device Encryption is OFF — safe to proceed." -ForegroundColor Green
+    Write-Log "BitLocker / Device Encryption is OFF - safe to proceed." -Level "SUCCESS"
+    Write-Host "BitLocker / Device Encryption is OFF - safe to proceed." -ForegroundColor Green
 }
 
 # ------------------------------------------------------------
@@ -550,7 +550,7 @@ Write-Log "============================================================" -Level 
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "  RESTORATION COMPLETE — REBOOT REQUIRED" -ForegroundColor Green
+Write-Host "  RESTORATION COMPLETE - REBOOT REQUIRED" -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Green
 Write-Host "  After rebooting:" -ForegroundColor White
 Write-Host "  1. Hyper-V, WSL2, Docker, and VirtualMachinePlatform will be active." -ForegroundColor White
