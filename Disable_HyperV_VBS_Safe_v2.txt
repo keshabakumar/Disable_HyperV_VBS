@@ -615,6 +615,7 @@ try {
 
 # ============================================================
 # Step 2: Disable Hyper-V & Virtualization Features via DISM
+# (Note: /LimitAccess is invalid on /Disable-Feature and causes Error 87)
 # ============================================================
 Write-Log "`n=== Step 2: Disabling Hyper-V & related Windows features ===" -Level "INFO" -Color Cyan
 $features = @(
@@ -622,28 +623,41 @@ $features = @(
     "Microsoft-Hyper-V-Hypervisor",
     "HypervisorPlatform",
     "VirtualMachinePlatform",
-    "Microsoft-Windows-Subsystem-Linux"
+    "Microsoft-Windows-Subsystem-Linux",
+    "Containers-DisposableClientVM"
 )
 foreach ($feat in $features) {
     try {
-        $dismOut = (DISM.EXE /Online /Disable-Feature /FeatureName:$feat /NoRestart /LimitAccess 2>&1 | Out-String)
-        Write-Log "DISM $feat -> $($dismOut.Trim())" -Level "INFO"
+        $optFeat = Get-WindowsOptionalFeature -Online -FeatureName $feat -ErrorAction SilentlyContinue
+        if ($optFeat -and $optFeat.State -eq "Disabled") {
+            Write-Log "Feature $feat is already Disabled (skipped)." -Level "INFO" -Color Gray
+            continue
+        }
+        $dismOut = (DISM.EXE /Online /Disable-Feature /FeatureName:$feat /NoRestart 2>&1 | Out-String)
+        if ($LASTEXITCODE -eq 0 -or $dismOut -match "completed successfully") {
+            Write-Log "DISM disabled $feat successfully." -Level "SUCCESS"
+        } elseif ($dismOut -match "unknown|not present") {
+            Write-Log "Feature $feat not present on this edition (skipped)." -Level "INFO" -Color Gray
+        } else {
+            Write-Log "DISM $feat -> $($dismOut.Trim())" -Level "WARN"
+        }
     } catch {
         Write-Log "Feature $feat error: $($_.Exception.Message)" -Level "WARN"
     }
 }
 
 # ============================================================
-# Step 3: Set hypervisorlaunchtype off in BCD
+# Step 3: Set hypervisorlaunchtype & vsmlaunchtype off in BCD
 # ============================================================
-Write-Log "`n=== Step 3: Disabling hypervisor launch type in BCD ===" -Level "INFO" -Color Cyan
-ExecuteCommandAndLog "bcdedit /set hypervisorlaunchtype off"
+Write-Log "`n=== Step 3: Disabling hypervisor & VSM launch type in BCD ===" -Level "INFO" -Color Cyan
+ExecuteCommandAndLog "bcdedit /set {current} hypervisorlaunchtype off"
+ExecuteCommandAndLog "bcdedit /set {current} vsmlaunchtype off"
 
 # ============================================================
-# Step 4 & 5: Disable VBS & Memory Integrity (HVCI) in Registry
-# (Sets values to 0 cleanly rather than aggressively breaking Credential Guard)
+# Step 4 & 5: Disable VBS, HVCI & 24H2 VBS Scenarios in Registry
+# (Sets values to 0 cleanly; fixes WindowsHello ESS & SystemGuard on 24H2)
 # ============================================================
-Write-Log "`n=== Step 4 & 5: Disabling VBS & Memory Integrity (HVCI) in Registry ===" -Level "INFO" -Color Cyan
+Write-Log "`n=== Step 4 & 5: Disabling VBS, HVCI & 24H2 VBS Scenarios in Registry ===" -Level "INFO" -Color Cyan
 try {
     $dgPath = "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard"
     if (-not (Test-Path -Path $dgPath)) { New-Item -Path $dgPath -Force | Out-Null }
@@ -651,11 +665,24 @@ try {
     Set-ItemProperty -Path $dgPath -Name "RequirePlatformSecurityFeatures" -Value 0 -Type DWord -Force
     Set-ItemProperty -Path $dgPath -Name "Locked" -Value 0 -Type DWord -Force
 
+    $dgExisting = Get-ItemProperty -Path $dgPath -ErrorAction SilentlyContinue
+    if ($dgExisting -and ($null -ne $dgExisting.Mandatory)) {
+        Set-ItemProperty -Path $dgPath -Name "Mandatory" -Value 0 -Type DWord -Force
+    }
+
     $hvciPath = "$dgPath\Scenarios\HypervisorEnforcedCodeIntegrity"
     if (-not (Test-Path -Path $hvciPath)) { New-Item -Path $hvciPath -Force | Out-Null }
     Set-ItemProperty -Path $hvciPath -Name "Enabled" -Value 0 -Type DWord -Force
 
-    Write-Log "VBS & HVCI registry values set to 0." -Level "SUCCESS"
+    foreach ($scenario in @("WindowsHello", "SystemGuard", "KernelShadowStacks", "CredentialGuard")) {
+        $scPath = "$dgPath\Scenarios\$scenario"
+        if (Test-Path -Path $scPath) {
+            Set-ItemProperty -Path $scPath -Name "Enabled" -Value 0 -Type DWord -Force
+            Write-Log "Disabled DeviceGuard scenario: $scenario (Enabled=0)" -Level "SUCCESS"
+        }
+    }
+
+    Write-Log "VBS, HVCI & active 24H2 scenarios set to 0." -Level "SUCCESS"
 } catch {
     Write-Log "Error setting VBS/HVCI registry values: $($_.Exception.Message)" -Level "ERROR"
 }
