@@ -1,3 +1,12 @@
+```text
+ _   _                         __     __   __     ______  ____
+| | | |_   _ _ __   ___ _ __   \ \   / /   \ \   / / __ )/ ___|
+| |_| | | | | '_ \ / _ \ '__|___\ \ / /_____\ \ / /|  _ \\___ \
+|  _  | |_| | |_) |  __/ | |_____\ V /|_____|\ V / | |_) |___) |
+|_| |_|\__, | .__/ \___|_|        \_/         \_/  |____/|____/
+       |___/|_|     Safe v2  |  Undo v2  |  Win 11 24H2 / 26H2
+```
+
 # Windows 11 (26H2 / 24H2) Hyper-V, VBS & Device Guard Switch Utility
 ### Complete Safe Disable, Rollback & Restoration Suite
 
@@ -36,6 +45,7 @@ Available in both **`.ps1`** (supports UAC auto-elevation and command-line flags
   - [Personal x86 Laptops (Supported Across All Brands)](#-personal-x86-laptops-supported-across-all-brands)
   - [Devices & Models Where It Will NOT Work (Even With the Password)](#-devices--models-where-it-will-not-work-even-with-the-password)
 - [Pre-Execution Safety & Warnings](#-pre-execution-safety--warnings)
+  - [Script Warning Color Legend](#-script-warning-color-legend)
 - [How to Use](#-how-to-use)
 - [Brand-Specific BIOS & UEFI Notes](#-brand-specific-bios--uefi-notes)
 - [Emergency Rollback & Recovery](#-emergency-rollback--recovery)
@@ -121,6 +131,29 @@ On **personal, unmanaged x86-64 (Intel / AMD) laptops** from **HP, Lenovo, Dell,
 ---
 
 ## ⚠️ Pre-Execution Safety & Warnings
+
+```text
++========================================================================+
+|  /!\  DANGER: READ BEFORE RUNNING  --  STOP IF UNSURE OF PASSWORD  /!\ |
++========================================================================+
+|  * PIN != Password (Gmail/Outlook Microsoft password != Gmail login)   |
+|  * "Only allow Windows Hello sign-in" ON = Hides offline Password box  |
+|  * BitLocker ON = Save 48-digit key at account.microsoft.com FIRST     |
+|  * HP Wolf Security / Managed PC = Abort & uninstall/ask IT FIRST      |
+|  * NEVER delete VbsSiPolicy.p7b or driversipolicy.p7b (BSOD risk!)     |
++========================================================================+
+```
+
+### 🎨 Script Warning Color Legend
+When running `Disable_HyperV_VBS_Safe_v2.ps1` / `.txt` in PowerShell, output colors indicate severity:
+
+| Console Color | Meaning | Examples |
+| :--- | :--- | :--- |
+| **`Red`** | **Critical / High-Risk Warning or Error** | `[HIGH RISK] MANAGED / OEM SECURITY FEATURES DETECTED`, `[OFFLINE LOCKOUT WARNING]` (`Hello-only`), System Restore failure, `CAN INVALIDATE your Windows Hello PIN`, `-Level "ERROR"` |
+| **`Yellow`** | **Standard Caution / Prompt / Verification** | Battery warning, Password Readiness gate, BitLocker active prompt, invalid input notice, Step 6 & Reboot frames, `-Level "WARN"` |
+| **`Green`** | **Safe / Success** | Check passed, Restore Point / BCD / `.reg` backup saved, safe abort with zero changes |
+| **`Cyan`** | **Section Header / Action Hint** | Gate & Step headers, Settings paths, WinRE rollback hints |
+| **`White` / `Gray`** | **Details & Diagnostics** | Detected VBS/service status and informational logs |
 
 > [!CAUTION]
 > ### 1. Windows Hello PIN, Microsoft Account Password & Offline Lockout Risk
@@ -216,6 +249,14 @@ On **personal, unmanaged x86-64 (Intel / AMD) laptops** from **HP, Lenovo, Dell,
 ---
 
 ## 🔄 Emergency Rollback & Recovery
+
+```text
++========================================================================+
+|  [!] LOCKED OUT OR NEED TO ROLL BACK? DO NOT PANIC.                    |
+|      Before reboot: press [U] in Safe v2 or run Undo_HyperV_VBS_Safe_v2|
+|      After reboot:  Shift + Restart -> Troubleshoot -> Advanced Options|
++========================================================================+
+```
 
 > [!NOTE]
 > If `SecConfig.efi` already executed on reboot and invalidated your Windows Hello PIN, rolling back BCD/Registry/System Restore in Recovery Mode restores VBS/boot settings **but cannot restore an invalidated PIN or unlock a forgotten password** without valid credentials.
