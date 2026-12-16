@@ -33,6 +33,7 @@ Available in both **`.ps1`** (supports UAC auto-elevation and command-line flags
   - [Undo / Rollback Features (Undo v2)](#-undo--rollback-features-undo-v2)
   - [Enable Script Features (Full Restoration)](#-enable-script-features-full-restoration)
 - [Compatibility](#-compatibility)
+  - [Devices & Models Where It Will NOT Work (Even With the Password)](#-devices--models-where-it-will-not-work-even-with-the-password)
 - [Pre-Execution Safety & Warnings](#-pre-execution-safety--warnings)
 - [How to Use](#-how-to-use)
 - [Brand-Specific BIOS & UEFI Notes](#-brand-specific-bios--uefi-notes)
@@ -95,6 +96,19 @@ In Windows 11 (especially **24H2 / 26H2**), turning off Hyper-V in *Turn Windows
 | **Windows 11 24H2** | **Tested / Hardened** | Fixes DISM Error 87 and `WindowsHello` ESS VBS lock |
 | **Windows 11 23H2 / 22H2** | **Supported** | Full toggle with safety gates |
 | **Windows 10 (64-bit)** | **Supported** | Backward compatible |
+
+### 🚫 Devices & Models Where It Will NOT Work (Even With the Password)
+Even if you know the correct Windows / Microsoft account password, this script (or x86 nested virtualization for EVE-NG / VMware / GNS3) **will NOT work** on the following devices:
+
+| Brand | Models / Configurations | Why It Fails (Even With Password) |
+| :--- | :--- | :--- |
+| **All Brands (ARM64)** | **Snapdragon / Copilot+ PCs** *(Microsoft Surface Pro X / Surface Pro & Laptop Snapdragon, ASUS Vivobook S 15 Snapdragon, Lenovo Yoga Slim 7x / ThinkPad T14s Gen 6 Snapdragon, HP OmniBook X / EliteBook Ultra Snapdragon, Dell XPS 13 / Inspiron 14 Snapdragon, Acer Swift 14 AI Snapdragon)* | **Hardware limitation:** ARM64 CPUs lack x86 `Intel VT-x` / `AMD-V (SVM)` extensions required by x86-64 nested virtualization labs. |
+| **Microsoft** | **Surface for Business** *(managed with **SEMM** or **Intune DFCI**)* | Firmware certificates lock UEFI / VBS / boot settings below Windows; PowerShell scripts cannot override SEMM/DFCI. |
+| **HP** | **HP ProBook / EliteBook / ZBook** *(with **HP Wolf Security / Sure Click / Sure Run**, **HP Sure Start / BIOS Admin lock**, or company MDM)* | HP Sure Click relies on virtualization micro-VMs and HP Sure Run protects services. *(Only unmanaged personal HP units work, and only after unlocking BIOS VT-x/SVM and uninstalling HP Wolf Security via **Settings → Apps** first.)* |
+| **Lenovo** | **Lenovo ThinkPad / ThinkBook** *(with **ThinkShield** enterprise policies, **Secured-core firmware lock**, or **BIOS Supervisor Password**)* | Firmware/Supervisor locks and IT policies override local scripts or keep `Intel VT-x / AMD V` locked. *(Consumer IdeaPad / Legion models without BIOS locks are supported.)* |
+| **Dell** | **Dell Latitude / Precision** *(with **Dell SafeBIOS / ControlVault**, **Trusted Device**, or IT **GPO/Intune**)* | Enterprise policy agents and hardware security enclaves block or revert VBS/Credential Guard changes. |
+| **Acer** | **Acer TravelMate** *(with **Acer ProShield** / IT MDM / BIOS Admin lock)* | Managed security policies and BIOS locks prevent local VBS/BIOS changes. |
+| **Any Brand (Legacy / VDI)** | Older **Intel Atom / Celeron / Pentium** without VT-x + EPT (SLAT), or **Cloud VMs / VDI** *(Citrix, Azure/AWS)* without host nested VT-x | Missing CPU virtualization extensions or host hypervisor does not expose nested VT-x/SVM to Windows. |
 
 ---
 
