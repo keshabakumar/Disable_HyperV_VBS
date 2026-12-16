@@ -137,27 +137,37 @@ On **personal, unmanaged x86-64 (Intel / AMD) laptops** from **HP, Lenovo, Dell,
 ## ⚠️ Pre-Execution Safety & Warnings
 
 ```diff
-@@ ================  CRITICAL DANGER & LOCKOUT WARNING  ================ @@
--                        _.--""""--._
--                      .'            '.
--                     /   _        _   \
--                    |   (o)      (o)   |
--                    |        /\        |
--                     \   .--'--'--.   /
--                      '.  \||||||/  .'
--                        '-..____..-'
--                   ___    \  /\  /    ___
--                  /___\____\/  \/____/___\
--                  \___/    /\  /\    \___/
--                          /  \/  \
+@@ ===============  CRITICAL DANGER & LOCKOUT WARNING  =============== @@
+-                        ______
+-                     .-"      "-.
+-                    /            \
+-                   |              |
+-                   |,  .-.  .-.  ,|
+-                   | )(__/  \__)( |
+-                   |/     /\     \|
+-                   (_     ^^     _)
+-                    \__|IIIIII|__/
+-                     | \IIIIII/ |
+-                     \          /
+-                      `--------`
+-                _                    _
+-               ( )_                _( )
+-              (_   \              /   _)
+-                \   '.          .'   /
+-                 \    '-.    .-'    /
+-                  '-.    '\/'    .-'
+-                    /    ./\.    \
+-                 .-'   .'    '.   '-.
+-               (_     /        \     _)
+-                 '---'          '---'
 -
--  [DANGER] DO NOT RUN BLINDLY — CAN WIPE WINDOWS HELLO PIN & BITLOCKER!
-!  [WARN]   PIN != Password (Microsoft Gmail/Outlook != Gmail password)
-!  [WARN]   "Only allow Windows Hello sign-in" ON = Hides offline password
-!  [WARN]   BitLocker ON = Save 48-digit key at account.microsoft.com FIRST
-!  [WARN]   HP Wolf Security / Managed PC = Uninstall / Ask IT FIRST
--  [DANGER] NEVER delete VbsSiPolicy.p7b or driversipolicy.p7b (BSOD risk!)
-+  [SAFE]   Verify password -> Check Gate 1/3 -> Run Safe_v2 -> Check msinfo32
+-  [DANGER]  DO NOT RUN BLINDLY -- CAN WIPE WINDOWS HELLO PIN & BITLOCKER!
+!  [WARN]    PIN != Password (Microsoft Gmail/Outlook != Gmail login)
+!  [WARN]    "Only allow Windows Hello sign-in" ON = Hides offline password
+!  [WARN]    BitLocker ON = Save 48-digit key at account.microsoft.com FIRST
+!  [WARN]    HP Wolf Security / Managed PC = Uninstall / Ask IT FIRST
+-  [DANGER]  NEVER delete VbsSiPolicy.p7b or driversipolicy.p7b (BSOD risk!)
++  [SAFE]    Verify password -> Check Gate 1/3 -> Run Safe_v2 -> Check msinfo32
 ```
 
 > [!TIP]
