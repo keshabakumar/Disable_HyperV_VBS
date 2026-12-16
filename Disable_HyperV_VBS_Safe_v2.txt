@@ -221,17 +221,29 @@ try {
 try {
     $enrollPath = "HKLM:\SOFTWARE\Microsoft\Enrollments"
     if (Test-Path $enrollPath) {
+        $builtinProviders = @("Deploy Authority", "Cloud Authority", "Local Authority")
         $activeEnrollments = Get-ChildItem -Path $enrollPath -ErrorAction SilentlyContinue | ForEach-Object {
             Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue
-        } | Where-Object { $_.EnrollmentState -eq 1 -and $_.ProviderID }
+        } | Where-Object {
+            $_.EnrollmentState -eq 1 -and
+            $_.ProviderID -and
+            ($_.ProviderID -notin $builtinProviders) -and
+            ($_.UPN -or $_.DiscoveryServiceFullURL)
+        }
         foreach ($enr in $activeEnrollments) {
             $securityBlockers += "Active MDM Enrollment detected (Provider: $($enr.ProviderID), UPN: $($enr.UPN))."
         }
     }
 } catch {}
 
-if (Test-Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard") {
-    $securityBlockers += "GPO / Policy-managed DeviceGuard registry key exists (may re-enable VBS or indicate managed laptop)."
+$dgPolicyPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard"
+$hasDgPolicyValues = $false
+if (Test-Path $dgPolicyPath) {
+    $dgPolicyItem = Get-Item -Path $dgPolicyPath -ErrorAction SilentlyContinue
+    if ($dgPolicyItem -and $dgPolicyItem.ValueCount -gt 0) {
+        $hasDgPolicyValues = $true
+        $securityBlockers += "GPO / Policy-managed DeviceGuard registry values exist (may re-enable VBS or indicate managed laptop)."
+    }
 }
 
 # 1b. OEM Enterprise Security Suite detection (Services + Installed Apps, safe registry scan)
@@ -679,6 +691,16 @@ try {
         if (Test-Path -Path $scPath) {
             Set-ItemProperty -Path $scPath -Name "Enabled" -Value 0 -Type DWord -Force
             Write-Log "Disabled DeviceGuard scenario: $scenario (Enabled=0)" -Level "SUCCESS"
+        }
+    }
+
+    if ($hasDgPolicyValues -and (Test-Path $dgPolicyPath)) {
+        foreach ($polVal in @("EnableVirtualizationBasedSecurity", "RequirePlatformSecurityFeatures", "HVCIMATRequired", "ConfigureSystemGuardLaunch")) {
+            $polProps = Get-ItemProperty -Path $dgPolicyPath -ErrorAction SilentlyContinue
+            if ($polProps -and ($null -ne $polProps.$polVal)) {
+                Set-ItemProperty -Path $dgPolicyPath -Name $polVal -Value 0 -Type DWord -Force
+                Write-Log "Cleared local DeviceGuard policy value: $polVal = 0" -Level "INFO"
+            }
         }
     }
 
