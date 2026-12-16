@@ -1,10 +1,11 @@
-```text
- _   _                         __     __   __     ______  ____
-| | | |_   _ _ __   ___ _ __   \ \   / /   \ \   / / __ )/ ___|
-| |_| | | | | '_ \ / _ \ '__|___\ \ / /_____\ \ / /|  _ \\___ \
-|  _  | |_| | |_) |  __/ | |_____\ V /|_____|\ V / | |_) |___) |
-|_| |_|\__, | .__/ \___|_|        \_/         \_/  |____/|____/
-       |___/|_|     Safe v2  |  Undo v2  |  Win 11 24H2 / 26H2
+```powershell
+#  ____                        ____  _          _ _   _____           _ _    _ _
+# |  _ \ _____      _____ _ __/ ___|| |__   ___| | | |_   _|__   ___ | | | _(_) |_
+# | |_) / _ \ \ /\ / / _ \ '__\___ \| '_ \ / _ \ | |   | |/ _ \ / _ \| | |/ / | __|
+# |  __/ (_) \ V  V /  __/ |   ___) | | | |  __/ | |   | | (_) | (_) | |   <| | |_
+# |_|   \___/ \_/\_/ \___|_|  |____/|_| |_|\___|_|_|   |_|\___/ \___/|_|_|\_\_|\__|
+#
+#  PS C:\> .\Disable_HyperV_VBS_Safe_v2.ps1   # Hyper-V | VBS | HVCI | 24H2 / 26H2
 ```
 
 # Windows 11 (26H2 / 24H2) Hyper-V, VBS & Device Guard Switch Utility
@@ -12,6 +13,9 @@
 
 [![OS: Windows 11](https://img.shields.io/badge/OS-Windows%2011%20(26H2%20%7C%2024H2)-0078D6?logo=windows)](https://www.microsoft.com/windows)
 [![PowerShell: 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell)](https://github.com/PowerShell/PowerShell)
+[![Safe v2](https://img.shields.io/badge/Safe%20v2-Pre--Flight%20Gates-2EA043)](#-key-features)
+[![Danger Warnings](https://img.shields.io/badge/Read%20First-Danger%20Warnings-D73A49)](#-pre-execution-safety--warnings)
+[![WinRE Rollback](https://img.shields.io/badge/Recovery-Undo%20%26%20WinRE-1F6FEB)](#-emergency-rollback--recovery)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Hardware: ASUS | Lenovo | HP | Dell | Acer | MSI | Razer](https://img.shields.io/badge/Hardware-ASUS%20%7C%20Lenovo%20%7C%20HP%20%7C%20Dell%20%7C%20Acer%20%7C%20MSI-orange)](#-brand-specific-bios--uefi-notes)
 
@@ -132,17 +136,32 @@ On **personal, unmanaged x86-64 (Intel / AMD) laptops** from **HP, Lenovo, Dell,
 
 ## ⚠️ Pre-Execution Safety & Warnings
 
-```text
-+========================================================================+
-|  /!\  DANGER: READ BEFORE RUNNING  --  STOP IF UNSURE OF PASSWORD  /!\ |
-+========================================================================+
-|  * PIN != Password (Gmail/Outlook Microsoft password != Gmail login)   |
-|  * "Only allow Windows Hello sign-in" ON = Hides offline Password box  |
-|  * BitLocker ON = Save 48-digit key at account.microsoft.com FIRST     |
-|  * HP Wolf Security / Managed PC = Abort & uninstall/ask IT FIRST      |
-|  * NEVER delete VbsSiPolicy.p7b or driversipolicy.p7b (BSOD risk!)     |
-+========================================================================+
+```diff
+@@ ================  CRITICAL DANGER & LOCKOUT WARNING  ================ @@
+-                        _.--""""--._
+-                      .'            '.
+-                     /   _        _   \
+-                    |   (o)      (o)   |
+-                    |        /\        |
+-                     \   .--'--'--.   /
+-                      '.  \||||||/  .'
+-                        '-..____..-'
+-                   ___    \  /\  /    ___
+-                  /___\____\/  \/____/___\
+-                  \___/    /\  /\    \___/
+-                          /  \/  \
+-
+-  [DANGER] DO NOT RUN BLINDLY — CAN WIPE WINDOWS HELLO PIN & BITLOCKER!
+!  [WARN]   PIN != Password (Microsoft Gmail/Outlook != Gmail password)
+!  [WARN]   "Only allow Windows Hello sign-in" ON = Hides offline password
+!  [WARN]   BitLocker ON = Save 48-digit key at account.microsoft.com FIRST
+!  [WARN]   HP Wolf Security / Managed PC = Uninstall / Ask IT FIRST
+-  [DANGER] NEVER delete VbsSiPolicy.p7b or driversipolicy.p7b (BSOD risk!)
++  [SAFE]   Verify password -> Check Gate 1/3 -> Run Safe_v2 -> Check msinfo32
 ```
+
+> [!TIP]
+> **Quick Green Checklist Before Running:** Enable `VT-x`/`SVM` in BIOS → Test your real password at `account.microsoft.com` (and `Win + L` → Key icon) → Keep your charger plugged in → Save your BitLocker 48-digit key.
 
 ### 🎨 Script Warning Color Legend
 When running `Disable_HyperV_VBS_Safe_v2.ps1` / `.txt` in PowerShell, output colors indicate severity:
@@ -250,12 +269,11 @@ When running `Disable_HyperV_VBS_Safe_v2.ps1` / `.txt` in PowerShell, output col
 
 ## 🔄 Emergency Rollback & Recovery
 
-```text
-+========================================================================+
-|  [!] LOCKED OUT OR NEED TO ROLL BACK? DO NOT PANIC.                    |
-|      Before reboot: press [U] in Safe v2 or run Undo_HyperV_VBS_Safe_v2|
-|      After reboot:  Shift + Restart -> Troubleshoot -> Advanced Options|
-+========================================================================+
+```diff
+@@ ===============  EMERGENCY ROLLBACK & RECOVERY BOARD  =============== @@
++  [BEFORE REBOOT]  Press [U] in Safe v2 OR run Undo_HyperV_VBS_Safe_v2.ps1
+!  [AFTER REBOOT]   Hold Shift + Restart -> Troubleshoot -> Advanced Options
+-  [LIMITATION]     If SecConfig.efi already wiped PIN, you still need password
 ```
 
 > [!NOTE]
