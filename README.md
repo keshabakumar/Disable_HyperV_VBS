@@ -1,15 +1,7 @@
-```powershell
-#  ____                        ____  _          _ _   _____           _ _    _ _
-# |  _ \ _____      _____ _ __/ ___|| |__   ___| | | |_   _|__   ___ | | | _(_) |_
-# | |_) / _ \ \ /\ / / _ \ '__\___ \| '_ \ / _ \ | |   | |/ _ \ / _ \| | |/ / | __|
-# |  __/ (_) \ V  V /  __/ |   ___) | | | |  __/ | |   | | (_) | (_) | |   <| | |_
-# |_|   \___/ \_/\_/ \___|_|  |____/|_| |_|\___|_|_|   |_|\___/ \___/|_|_|\_\_|\__|
-#
-#  PS C:\> .\Disable_HyperV_VBS_Safe_v2.ps1   # Hyper-V | VBS | HVCI | 24H2 / 26H2
-```
+![Disable_HyperV_VBS PowerShell Banner](assets/banner.svg)
 
-# Windows 11 (26H2 / 24H2) Hyper-V, VBS & Device Guard Switch Utility
-### Complete Safe Disable, Rollback & Restoration Suite
+# Disable_HyperV_VBS
+### Windows 11 (26H2 / 24H2) Hyper-V, VBS & Device Guard Switch Utility — Complete Safe Disable, Rollback & Restoration Suite
 
 [![OS: Windows 11](https://img.shields.io/badge/OS-Windows%2011%20(26H2%20%7C%2024H2)-0078D6?logo=windows)](https://www.microsoft.com/windows)
 [![PowerShell: 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell)](https://github.com/PowerShell/PowerShell)

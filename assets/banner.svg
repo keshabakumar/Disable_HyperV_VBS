@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 180" width="860" height="180" role="img" aria-label="Disable_HyperV_VBS PowerShell Logo Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#012456"/>
+      <stop offset="60%" stop-color="#08326E"/>
+      <stop offset="100%" stop-color="#0F4C92"/>
+    </linearGradient>
+    <linearGradient id="psIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5391FE"/>
+      <stop offset="100%" stop-color="#1E5BB8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="2" y="2" width="856" height="176" rx="14" fill="url(#bgGrad)" stroke="#5391FE" stroke-width="2"/>
+
+  <!-- Subtle top window dots -->
+  <circle cx="28" cy="22" r="5" fill="#FF5F56"/>
+  <circle cx="46" cy="22" r="5" fill="#FFBD2E"/>
+  <circle cx="64" cy="22" r="5" fill="#27C93F"/>
+  <text x="84" y="26" fill="#8FB8F8" font-family="Consolas, 'Courier New', monospace" font-size="12">Administrator: Windows PowerShell</text>
+
+  <!-- PowerShell Tilted Prompt Logo -->
+  <g transform="translate(46, 48)">
+    <polygon points="18,0 116,0 98,96 0,96" fill="url(#psIconGrad)" stroke="#CFE2FF" stroke-width="2.5"/>
+    <!-- Chevron '>' -->
+    <polyline points="32,26 62,48 24,70" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Underscore '_' -->
+    <line x1="56" y1="72" x2="82" y2="72" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Repo Name & Subtitle -->
+  <text x="195" y="92" fill="#FFFFFF" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="40" font-weight="700" letter-spacing="0.5">Disable_HyperV_VBS</text>
+  <text x="197" y="122" fill="#A8D1FF" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="400">Windows 11 (24H2 / 26H2) Hyper-V, VBS &amp; Device Guard Switch Utility</text>
+
+  <!-- Colored Pills -->
+  <g transform="translate(197, 136)">
+    <rect x="0" y="0" width="84" height="24" rx="12" fill="#2EA043"/>
+    <text x="42" y="16" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600">Safe v2</text>
+
+    <rect x="94" y="0" width="84" height="24" rx="12" fill="#1F6FEB"/>
+    <text x="136" y="16" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600">Undo v2</text>
+
+    <rect x="188" y="0" width="150" height="24" rx="12" fill="#D29922"/>
+    <text x="263" y="16" text-anchor="middle" fill="#111111" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700">Pre-Flight Gates</text>
+
+    <rect x="348" y="0" width="142" height="24" rx="12" fill="#D73A49"/>
+    <text x="419" y="16" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600">PIN / BitLocker Safe</text>
+  </g>
+</svg>
