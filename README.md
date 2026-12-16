@@ -128,39 +128,7 @@ On **personal, unmanaged x86-64 (Intel / AMD) laptops** from **HP, Lenovo, Dell,
 
 ## ⚠️ Pre-Execution Safety & Warnings
 
-```diff
-@@ ===============  CRITICAL DANGER & LOCKOUT WARNING  =============== @@
--                        ______
--                     .-"      "-.
--                    /            \
--                   |              |
--                   |,  .-.  .-.  ,|
--                   | )(__/  \__)( |
--                   |/     /\     \|
--                   (_     ^^     _)
--                    \__|IIIIII|__/
--                     | \IIIIII/ |
--                     \          /
--                      `--------`
--                _                    _
--               ( )_                _( )
--              (_   \              /   _)
--                \   '.          .'   /
--                 \    '-.    .-'    /
--                  '-.    '\/'    .-'
--                    /    ./\.    \
--                 .-'   .'    '.   '-.
--               (_     /        \     _)
--                 '---'          '---'
--
--  [DANGER]  DO NOT RUN BLINDLY -- CAN WIPE WINDOWS HELLO PIN & BITLOCKER!
-!  [WARN]    PIN != Password (Microsoft Gmail/Outlook != Gmail login)
-!  [WARN]    "Only allow Windows Hello sign-in" ON = Hides offline password
-!  [WARN]    BitLocker ON = Save 48-digit key at account.microsoft.com FIRST
-!  [WARN]    HP Wolf Security / Managed PC = Uninstall / Ask IT FIRST
--  [DANGER]  NEVER delete VbsSiPolicy.p7b or driversipolicy.p7b (BSOD risk!)
-+  [SAFE]    Verify password -> Check Gate 1/3 -> Run Safe_v2 -> Check msinfo32
-```
+![Critical Danger and Lockout Warning](assets/danger-warning.svg)
 
 > [!TIP]
 > **Quick Green Checklist Before Running:** Enable `VT-x`/`SVM` in BIOS → Test your real password at `account.microsoft.com` (and `Win + L` → Key icon) → Keep your charger plugged in → Save your BitLocker 48-digit key.

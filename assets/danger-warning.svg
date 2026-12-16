@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 275" width="860" height="275" role="img" aria-label="Critical Danger and Lockout Warning Banner">
+  <defs>
+    <linearGradient id="dangerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E0A0E"/>
+      <stop offset="55%" stop-color="#2B0E14"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <linearGradient id="skullGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="100%" stop-color="#D73A49"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main Card -->
+  <rect x="2" y="2" width="856" height="271" rx="14" fill="url(#dangerBg)" stroke="#F85149" stroke-width="2.5"/>
+
+  <!-- Top Hazard Accent Bar -->
+  <rect x="14" y="12" width="832" height="6" rx="3" fill="#F85149"/>
+
+  <!-- Left Skull & Crossbones Emblem -->
+  <g transform="translate(32, 46)">
+    <rect x="0" y="0" width="142" height="196" rx="12" fill="#2A0F15" stroke="#F85149" stroke-opacity="0.5" stroke-width="1.5"/>
+
+    <!-- Crossbones -->
+    <g stroke="#E6EDF3" stroke-width="8" stroke-linecap="round">
+      <line x1="28" y1="156" x2="114" y2="112"/>
+      <line x1="28" y1="112" x2="114" y2="156"/>
+    </g>
+    <g fill="#E6EDF3">
+      <circle cx="25" cy="110" r="6"/><circle cx="29" cy="118" r="6"/>
+      <circle cx="117" cy="110" r="6"/><circle cx="113" cy="118" r="6"/>
+      <circle cx="25" cy="158" r="6"/><circle cx="29" cy="150" r="6"/>
+      <circle cx="117" cy="158" r="6"/><circle cx="113" cy="150" r="6"/>
+    </g>
+
+    <!-- Skull -->
+    <path d="M71,22 C44,22 28,40 28,63 C28,77 35,88 45,94 L45,110 C45,114 48,117 52,117 L90,117 C94,117 97,114 97,110 L97,94 C107,88 114,77 114,63 C114,40 98,22 71,22 Z" fill="url(#skullGlow)" stroke="#FFDCE0" stroke-width="2"/>
+    <!-- Eyes -->
+    <circle cx="53" cy="64" r="10" fill="#1E0A0E"/>
+    <circle cx="89" cy="64" r="10" fill="#1E0A0E"/>
+    <circle cx="53" cy="64" r="3.5" fill="#FFBD2E"/>
+    <circle cx="89" cy="64" r="3.5" fill="#FFBD2E"/>
+    <!-- Nose -->
+    <polygon points="71,74 64,87 78,87" fill="#1E0A0E"/>
+    <!-- Teeth -->
+    <line x1="56" y1="99" x2="56" y2="116" stroke="#1E0A0E" stroke-width="3.5"/>
+    <line x1="66" y1="99" x2="66" y2="116" stroke="#1E0A0E" stroke-width="3.5"/>
+    <line x1="76" y1="99" x2="76" y2="116" stroke="#1E0A0E" stroke-width="3.5"/>
+    <line x1="86" y1="99" x2="86" y2="116" stroke="#1E0A0E" stroke-width="3.5"/>
+
+    <!-- DANGER Pill -->
+    <rect x="21" y="167" width="100" height="20" rx="10" fill="#F85149"/>
+    <text x="71" y="181" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">DANGER</text>
+  </g>
+
+  <!-- Right Warning Content -->
+  <text x="196" y="54" fill="#FF7B72" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700">CRITICAL DANGER &amp; LOCKOUT WARNING</text>
+  <text x="196" y="76" fill="#FFA198" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">DO NOT RUN BLINDLY — STEP 6 CAN WIPE WINDOWS HELLO PIN &amp; TRIGGER BITLOCKER</text>
+
+  <!-- Colored Alert Rows -->
+  <g transform="translate(196, 92)" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+    <!-- Row 1: Yellow -->
+    <rect x="0" y="0" width="66" height="22" rx="6" fill="#D29922"/>
+    <text x="33" y="15" text-anchor="middle" fill="#111111" font-size="11" font-weight="700">WARN</text>
+    <text x="78" y="15" fill="#F0F6FC">PIN != Password (Microsoft @gmail / @outlook password != Google login)</text>
+
+    <!-- Row 2: Yellow -->
+    <rect x="0" y="30" width="66" height="22" rx="6" fill="#D29922"/>
+    <text x="33" y="45" text-anchor="middle" fill="#111111" font-size="11" font-weight="700">OFFLINE</text>
+    <text x="78" y="45" fill="#F0F6FC">"Only allow Windows Hello sign-in" ON = Hides offline password box</text>
+
+    <!-- Row 3: Purple -->
+    <rect x="0" y="60" width="66" height="22" rx="6" fill="#8957E5"/>
+    <text x="33" y="75" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">KEY</text>
+    <text x="78" y="75" fill="#F0F6FC">BitLocker ON = Save 48-digit key at account.microsoft.com FIRST</text>
+
+    <!-- Row 4: Orange -->
+    <rect x="0" y="90" width="66" height="22" rx="6" fill="#DB6D28"/>
+    <text x="33" y="105" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">OEM</text>
+    <text x="78" y="105" fill="#F0F6FC">HP Wolf Security / Managed PC = Uninstall or ask IT FIRST</text>
+
+    <!-- Row 5: Red -->
+    <rect x="0" y="120" width="66" height="22" rx="6" fill="#F85149"/>
+    <text x="33" y="135" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">STOP</text>
+    <text x="78" y="135" fill="#FFDCE0" font-weight="600">NEVER delete VbsSiPolicy.p7b or driversipolicy.p7b (BSOD / boot risk!)</text>
+
+    <!-- Row 6: Green -->
+    <rect x="0" y="150" width="66" height="22" rx="6" fill="#2EA043"/>
+    <text x="33" y="165" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">SAFE</text>
+    <text x="78" y="165" fill="#7EE787" font-weight="600">Verify password -> Check Gate 1 &amp; 3 -> Run Safe v2 -> Check msinfo32</text>
+  </g>
+</svg>
