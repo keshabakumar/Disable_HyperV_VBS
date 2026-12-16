@@ -33,6 +33,7 @@ Available in both **`.ps1`** (supports UAC auto-elevation and command-line flags
   - [Undo / Rollback Features (Undo v2)](#-undo--rollback-features-undo-v2)
   - [Enable Script Features (Full Restoration)](#-enable-script-features-full-restoration)
 - [Compatibility](#-compatibility)
+  - [Personal x86 Laptops (Supported Across All Brands)](#-personal-x86-laptops-supported-across-all-brands)
   - [Devices & Models Where It Will NOT Work (Even With the Password)](#-devices--models-where-it-will-not-work-even-with-the-password)
 - [Pre-Execution Safety & Warnings](#-pre-execution-safety--warnings)
 - [How to Use](#-how-to-use)
@@ -97,8 +98,15 @@ In Windows 11 (especially **24H2 / 26H2**), turning off Hyper-V in *Turn Windows
 | **Windows 11 23H2 / 22H2** | **Supported** | Full toggle with safety gates |
 | **Windows 10 (64-bit)** | **Supported** | Backward compatible |
 
+### ✅ Personal x86 Laptops (Supported Across All Brands)
+On **personal, unmanaged x86-64 (Intel / AMD) laptops** from **HP, Lenovo, Dell, ASUS, Acer, MSI, Razer, and Intel Surface**, this script works cleanly for nested virtualization (**EVE-NG, VMware Workstation, GNS3, VirtualBox**) when you follow this checklist:
+1. **Enable `Intel VT-x / VMX` or `AMD SVM / AMD-V` in BIOS.**
+2. **Uninstall virtualization-based OEM security apps cleanly via Settings → Apps** *(e.g., HP Wolf Security / Sure Click, Acer ProShield — Gate 1 detects and warns if present; do not try to force-kill tamper-protected security services).*
+3. **Leave normal consumer OEM utilities running** (`MyASUS`, `ArmouryCrate`, `LenovoVantage`, `MSICenter`, `AcerCareCenter`) — they do not block nested virtualization.
+4. **Verify your real password & Hello-only setting** before Step 6 (`SecConfig.efi`), run `Disable_HyperV_VBS_Safe_v2.ps1`, verify `msinfo32` shows `Not enabled`, and run `Resume-BitLocker -MountPoint "C:"` if BitLocker is enabled.
+
 ### 🚫 Devices & Models Where It Will NOT Work (Even With the Password)
-Even if you know the correct Windows / Microsoft account password, this script (or x86 nested virtualization for EVE-NG / VMware / GNS3) **will NOT work** on the following devices:
+*(Note: The brands below are **not** unsupported as a whole—personal unlocked x86 models work fine. Nested virtualization is only impossible on these specific hardware, firmware, or IT-managed configurations:)*
 
 | Brand | Models / Configurations | Why It Fails (Even With Password) |
 | :--- | :--- | :--- |
@@ -124,7 +132,7 @@ Even if you know the correct Windows / Microsoft account password, this script (
 > [!WARNING]
 > ### 2. Enterprise / Managed Devices & OEM Security Suites (HP Wolf Security, etc.)
 > * Do **NOT** run these scripts on company, school, or Intune/Active Directory-managed laptops without IT approval.
-> * **HP Wolf Security / Sure Click / Sure Run**, **Lenovo ThinkShield**, **Dell SafeBIOS / ControlVault**, and **Acer ProShield** rely on hardware virtualization or firmware tamper protection. Gate 1 detects these and aborts by default—if you own a personal HP ProBook with HP Wolf Security, uninstall HP Wolf Security cleanly from **Settings → Apps** before disabling VBS.
+> * **HP Wolf Security / Sure Click / Sure Run**, **Lenovo ThinkShield**, **Dell SafeBIOS / ControlVault**, and **Acer ProShield** rely on hardware virtualization or firmware tamper protection (Protected Process / driver locks). A script cannot safely force-stop their background services—Gate 1 detects these and aborts by default. If you own a personal laptop with HP Wolf Security or Acer ProShield, **uninstall it cleanly from Settings → Apps** and reboot before disabling VBS.
 
 > [!IMPORTANT]
 > ### 3. BitLocker / Device Encryption & Recovery Key
