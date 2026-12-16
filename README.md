@@ -97,6 +97,8 @@ In Windows 11 (especially **24H2 / 26H2**), turning off Hyper-V in *Turn Windows
 
 ## 💻 Compatibility
 
+![Compatibility Overview](assets/compatibility-banner.svg)
+
 | Operating System | Support Status | Notes |
 | :--- | :---: | :--- |
 | **Windows 11 26H2** | **Supported** | Handles 24H2+ VBS scenarios and DISM syntax |
@@ -239,12 +241,7 @@ When running `Disable_HyperV_VBS_Safe_v2.ps1` / `.txt` in PowerShell, output col
 
 ## 🔄 Emergency Rollback & Recovery
 
-```diff
-@@ ===============  EMERGENCY ROLLBACK & RECOVERY BOARD  =============== @@
-+  [BEFORE REBOOT]  Press [U] in Safe v2 OR run Undo_HyperV_VBS_Safe_v2.ps1
-!  [AFTER REBOOT]   Hold Shift + Restart -> Troubleshoot -> Advanced Options
--  [LIMITATION]     If SecConfig.efi already wiped PIN, you still need password
-```
+![Emergency Rollback and WinRE Recovery](assets/recovery-banner.svg)
 
 > [!NOTE]
 > If `SecConfig.efi` already executed on reboot and invalidated your Windows Hello PIN, rolling back BCD/Registry/System Restore in Recovery Mode restores VBS/boot settings **but cannot restore an invalidated PIN or unlock a forgotten password** without valid credentials.

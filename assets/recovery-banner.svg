@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 144" width="860" height="144" role="img" aria-label="Emergency Rollback and Recovery Banner">
+  <defs>
+    <linearGradient id="recBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B192C"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="856" height="140" rx="14" fill="url(#recBg)" stroke="#58A6FF" stroke-width="2"/>
+  <rect x="14" y="10" width="832" height="5" rx="2.5" fill="#58A6FF"/>
+
+  <text x="26" y="38" fill="#79C0FF" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700">EMERGENCY ROLLBACK &amp; WINRE RECOVERY</text>
+
+  <g transform="translate(26, 52)" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+    <rect x="0" y="0" width="128" height="22" rx="6" fill="#2EA043"/>
+    <text x="64" y="15" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">BEFORE REBOOT</text>
+    <text x="140" y="15" fill="#E6EDF3">Press [U] at final prompt in Safe v2 or run Undo_HyperV_VBS_Safe_v2.ps1 (keeps PIN safe)</text>
+
+    <rect x="0" y="30" width="128" height="22" rx="6" fill="#1F6FEB"/>
+    <text x="64" y="45" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">WINRE RECOVERY</text>
+    <text x="140" y="45" fill="#E6EDF3">Hold Shift + Restart -&gt; Troubleshoot -&gt; System Restore or CMD (bcdedit &amp; reg import)</text>
+
+    <rect x="0" y="60" width="128" height="22" rx="6" fill="#D73A49"/>
+    <text x="64" y="75" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">LIMITATION</text>
+    <text x="140" y="75" fill="#FFA198">Once SecConfig.efi wipes PIN on reboot, rolling back still requires your real password</text>
+  </g>
+</svg>
